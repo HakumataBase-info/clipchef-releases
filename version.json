@@ -1,10 +1,10 @@
 {
   "update_protocol": 1,
-  "version": "1.0.13",
-  "download_url": "https://github.com/HakumataBase-info/clipchef-releases/releases/download/v1.0.13/ClipChef-Setup.exe",
-  "sha256": "D4DFF7C8EBE82C5127BB819826F2680F5767ADB4E4F869ECFF0B91893758EA98",
-  "size_bytes": 1298557769,
-  "update_signature": "DRtQbkhRXjTQpDjzScv1A1wXeO2NkD8fyG/NLs5GGe8sESNUnhmWgF7CxxAshDJZ1fSEdKgcPcwymJC/w/bKCA==",
-  "published_at": "2026-11-10T14:19:45Z",
-  "notes": "Windows版の自動更新に対応しました。1.0.12以前からは今回だけ手動で更新してください。AI採点と再生成の安定性を改善しました。"
+  "version": "1.0.14",
+  "download_url": "https://github.com/HakumataBase-info/clipchef-releases/releases/download/v1.0.14/ClipChef-Setup.exe",
+  "sha256": "50E3279AB561789393413B78EF6A2E3B07CB5E938D9152F0FD784620269FECD5",
+  "size_bytes": 1298558377,
+  "update_signature": "+PDCzd13N/UYkDSUhT9UCdF11AQ96+L0TG077yQH7AN9eQN+txfK0xQQ+b7EjPLTDhvogRbMv40o6csoVArGBQ==",
+  "published_at": "2026-11-15T16:05:41Z",
+  "notes": "スコア分布を10点帯ごとの候補数で表示します。再生成の選定基準と更新通知のボタンを修正しました。"
 }
