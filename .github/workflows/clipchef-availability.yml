@@ -25,10 +25,25 @@ jobs:
         run: |
           node <<'JS'
           const assert = require('node:assert/strict');
+          const { setTimeout: wait } = require('node:timers/promises');
+
+          async function fetchManifest() {
+            const url = 'https://raw.githubusercontent.com/HakumataBase-info/clipchef-releases/main/version.json';
+            const retryDelays = [2000, 5000];
+            for (const delay of retryDelays) {
+              const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
+              if (![502, 503, 504].includes(response.status)) return response;
+              await response.body?.cancel();
+              console.log(`Update manifest returned HTTP ${response.status}; retrying in ${delay / 1000}s`);
+              await wait(delay);
+            }
+            return fetch(url, { signal: AbortSignal.timeout(15000) });
+          }
+
           (async () => {
             const health = await fetch('https://clipchef-api.hakumata.net/healthz', { signal: AbortSignal.timeout(15000) });
             assert.equal(health.status, 200, 'Dedicated API health failed');
-            const response = await fetch('https://raw.githubusercontent.com/HakumataBase-info/clipchef-releases/main/version.json', { signal: AbortSignal.timeout(15000) });
+            const response = await fetchManifest();
             assert.equal(response.status, 200, 'Update manifest unavailable');
             const manifest = await response.json();
             assert(/^\d+\.\d+\.\d+$/.test(manifest.version));
